@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  pageslice:
+    build: .
+    container_name: pageslice
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+    tmpfs:
+      - /tmp:size=1g    # in-memory temp storage for processed images
